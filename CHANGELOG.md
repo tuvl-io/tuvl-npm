@@ -8,12 +8,31 @@ this project follows [Semantic Versioning](https://semver.org). Releases are cut
 
 ---
 
-## [Unreleased]
+## [2.1.1] — 2026-11-28
+
+**A release to go with `tuvl 2.1.1`. The client's code is the same as in 2.1.0**, so there is nothing to change when you
+upgrade, and the server it needs is unchanged.
+
+```bash
+npm install @tuvl/client@2.1.1
+```
 
 ### Changed
 
 - **The website is now tuvl.org.** The `homepage` field on npm and the README and CONTRIBUTING links point to `https://tuvl.org`. The README credits tuvl.io as the maintainer. No code
   changes. `tuvl.io` keeps serving the same site, and the `tuvl.io` email addresses are unchanged.
+
+---
+
+## [2.1.0] — 2026-11-24
+
+**The first stable 2.1 client, for `tuvl 2.1.0`.** The code is that of `2.1.0-beta.6` below, which describes everything
+new since 2.0.0; read its **Changed** list before upgrading from 2.0.
+
+### Changed
+
+- The documented server minimums for role management, `required_scope` on approvals and reading `Retry-After` from
+  another origin are now `tuvl >= 2.1.0`, in place of the beta versions.
 
 ---
 
