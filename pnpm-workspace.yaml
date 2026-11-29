@@ -1,0 +1,3 @@
+# esbuild fetches its platform binary in a build script; pnpm runs only the ones listed here
+allowBuilds:
+  esbuild: true
