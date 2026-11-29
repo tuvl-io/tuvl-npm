@@ -42,7 +42,7 @@ describe("release notes", () => {
     expect(notes("v2.1.0-beta.1").stdout).toBe("beta\n");
   });
 
-  it.each(["v2.1.2", "vUnreleased"])("fails when %s has no notes", (tag) => {
+  it.each(["v2.1.2", "vUnreleased", "v2\\.1\\.1", "v2.1.(1|10)", "v2.1.\\d", "v["])("fails when %s has no notes", (tag) => {
     const result = notes(tag);
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("::error::");

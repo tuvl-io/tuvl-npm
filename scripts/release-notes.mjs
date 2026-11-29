@@ -12,13 +12,16 @@ function fail(message) {
 
 if (!tag) fail("usage: node scripts/release-notes.mjs vX.Y.Z [CHANGELOG.md]");
 const version = tag.replace(/^v/, "");
-const changelog = readFileSync(file, "utf8");
-const heading = new RegExp(`^## \\[${version.replace(/[.+]/g, "\\$&")}\\].*$`, "m").exec(changelog);
-if (!heading) fail(`CHANGELOG.md has no '## [${version}]' heading`);
+const lines = readFileSync(file, "utf8").split("\n");
+// matched as plain text: a tag never becomes part of a pattern
+const title = `## [${version}]`;
+const start = lines.findIndex((line) => line.trimEnd() === title || line.startsWith(`${title} `));
+if (start === -1) fail(`CHANGELOG.md has no '${title}' heading`);
 
-const rest = changelog.slice(heading.index + heading[0].length);
-const end = rest.search(/^## /m);
+const rest = lines.slice(start + 1);
+const end = rest.findIndex((line) => line.startsWith("## "));
 const body = (end === -1 ? rest : rest.slice(0, end))
+  .join("\n")
   .trimEnd()
   .replace(/\n-{3,}$/, "")
   .trim();
