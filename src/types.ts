@@ -19,6 +19,18 @@ export interface MeResponse {
   groups: string[];
   /** Permission scopes (the `scopes` claim) — e.g. ["candidate:read"]. */
   scopes: string[];
+  /**
+   * The user's profile from the server's directory (tuvl >= 2.2). Read on every call, so it is current even when the
+   * token is not. `null` for a subject that is not a directory user (the dev principal, a service); absent from an
+   * older server.
+   */
+  email?: string | null;
+  first_name?: string | null;
+  last_name?: string | null;
+  /** The sign-in provider of a federated account (e.g. "google"); `null` for a password account. */
+  federated_provider?: string | null;
+  /** When the account was created (ISO 8601). */
+  created_at?: string | null;
 }
 
 

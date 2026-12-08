@@ -8,6 +8,34 @@ this project follows [Semantic Versioning](https://semver.org). Releases are cut
 
 ---
 
+## [2.2.0-beta.1] — 2026-12-08
+
+**A beta to go with `tuvl 2.2.0b1`.** It works with tuvl 2.1 and 2.2 servers; nothing changes for code written against
+2.1.1. A prerelease: it is published under the `beta` dist-tag, so `latest` stays 2.1.1.
+
+```bash
+npm install @tuvl/client@2.2.0-beta.1     # or @tuvl/client@beta
+```
+
+### Added
+
+- **`getMe()` types the user's profile.** From tuvl 2.2, `GET /auth/me` also returns `email`, `first_name`,
+  `last_name`, `federated_provider` and `created_at`, read from the directory on every call. `MeResponse` declares them as
+  optional (`null` for a subject that is not a directory user, absent from a 2.1 server).
+
+### With a tuvl 2.2 server
+
+The client's calls are unchanged; what a 2.2 server answers differently:
+
+- `approvals.decide(id, …)` decides that request and no other: a second decision for the same id, or one for a request
+  that a newer one replaced, is a `409` `TuvlApiError` instead of deciding the newer request.
+- `pause()` and `steer()` on a run with a pending abort are refused with `409`; `abort()` now always ends the run
+  `aborted` (or `failed` when its compensation fails).
+- Model create and update calls must send required `uuid`, `date` and `timestamp` fields; the server no longer fills them
+  in. Regenerate the typed client (`npx tuvl-client generate`) against the 2.2 server.
+
+---
+
 ## [2.1.1] — 2026-11-28
 
 **A release to go with `tuvl 2.1.1`. The client's code is the same as in 2.1.0**, so there is nothing to change when you
