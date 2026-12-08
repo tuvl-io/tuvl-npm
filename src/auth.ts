@@ -45,7 +45,8 @@ export class TuvlAuth {
 
   /**
    * Ask the server who the token belongs to: the user's identity, role
-   * memberships (`groups`) and permission scopes.
+   * memberships (`groups`) and permission scopes, and from tuvl 2.2 their
+   * profile (`email`, `first_name`, `last_name`, `federated_provider`, `created_at`).
    *
    * To just display them, `readToken(token)` reads the same claims locally.
    * `getMe` is the authoritative answer: it fails for a revoked token or a

@@ -316,6 +316,8 @@ const me = await auth.getMe(token);
 // me.user_id  — user UUID
 // me.groups   — role names e.g. ["hr_manager", "member"]
 // me.scopes   — permission scopes e.g. ["candidate:read"]
+// tuvl >= 2.2 also returns the profile, read on every call (null for a non-user subject such as the dev principal):
+// me.email, me.first_name, me.last_name, me.federated_provider ("google", or null for a password account), me.created_at
 
 if (me.groups.includes("hr_manager")) {
   // show HR features
