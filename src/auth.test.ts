@@ -1,7 +1,7 @@
 /**
  * Tests for TuvlAuth — authentication helpers.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { afterEach, beforeEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 import { TuvlAuth, readOAuthToken } from "./auth";
 import { TuvlApiError } from "./types";
 
@@ -42,6 +42,24 @@ describe("TuvlAuth", () => {
       const [url, init] = mockFetch.mock.calls[0] as [string, RequestInit];
       expect(url).toBe("http://srv/auth/me");
       expect((init.headers as Record<string, string>).Authorization).toBe("Bearer tok");
+    });
+
+    it("returns the profile a 2.2 server adds", async () => {
+      const me = {
+        user_id: "u1",
+        groups: ["member"],
+        scopes: [],
+        email: "ana@example.com",
+        first_name: "Ana",
+        last_name: null,
+        federated_provider: "google",
+        created_at: "2026-12-01T10:00:00Z",
+      };
+      mockFetch.mockResolvedValueOnce(jsonResponse(me));
+      const result = await new TuvlAuth({ baseUrl: "http://srv" }).getMe("tok");
+      expect(result).toEqual(me);
+      expectTypeOf(result.email).toEqualTypeOf<string | null | undefined>();
+      expectTypeOf(result.federated_provider).toEqualTypeOf<string | null | undefined>();
     });
 
     it("throws on HTTP error", async () => {
