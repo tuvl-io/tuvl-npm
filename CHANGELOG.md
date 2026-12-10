@@ -8,6 +8,23 @@ this project follows [Semantic Versioning](https://semver.org). Releases are cut
 
 ---
 
+## [2.2.0] — 2026-12-10
+
+**The release to go with `tuvl 2.2.0`. The client's code is the same as in 2.2.0-beta.1**: it works with tuvl 2.1 and
+2.2 servers, and nothing changes for code written against 2.1.1. What is new since 2.1.1, and what a 2.2 server answers
+differently, is in the [2.2.0-beta.1](#220-beta1--2026-12-08) entry.
+
+```bash
+npm install @tuvl/client@2.2.0
+```
+
+### Changed
+
+- **The release is built with pnpm 12 and published from Node 26**, with provenance as before, and the GitHub release is
+  now created from this file. The published code is unchanged.
+
+---
+
 ## [2.2.0-beta.1] — 2026-12-08
 
 **A beta to go with `tuvl 2.2.0b1`.** It works with tuvl 2.1 and 2.2 servers; nothing changes for code written against
