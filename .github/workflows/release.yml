@@ -48,15 +48,19 @@ jobs:
             exit 1
           fi
 
+      # checked here, before anything is published: npm cannot be redone, and the GitHub release needs these notes
+      - name: CHANGELOG.md must describe this release
+        run: node scripts/release-notes.mjs "$GITHUB_REF_NAME" > /dev/null
+
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 10
+          version: 12
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24"
+          node-version: "26"
           registry-url: "https://registry.npmjs.org"
           cache: "pnpm"
 
@@ -96,3 +100,30 @@ jobs:
             ARGS+=(--tag "${PRE%%.*}") # 2.1.0-beta.3 -> beta
           fi
           npm publish "${ARGS[@]}"
+
+  github-release:
+    name: Create the GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # the runner's own Node is enough: the script has no dependencies
+      - name: Create the release from CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="$GITHUB_REF_NAME"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::notice::the release $TAG already exists; left as it is"
+            exit 0
+          fi
+          node scripts/release-notes.mjs "$TAG" > "$RUNNER_TEMP/notes.md"
+          ARGS=(--verify-tag --title "@tuvl/client ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md")
+          [[ "$TAG" == *-* ]] && ARGS+=(--prerelease --latest=false)
+          gh release create "$TAG" "${ARGS[@]}"

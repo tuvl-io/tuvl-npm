@@ -4,7 +4,7 @@ Thank you for your interest in `@tuvl/client`, the TypeScript client for the [tu
 
 ## Setup
 
-Developing needs Node.js 22.18 or newer (tsup 9 requires it) and [pnpm](https://pnpm.io) 10. CI runs the supported LTS lines (22, 24 and 26). The
+Developing needs Node.js 22.18 or newer (tsup 9 requires it) and [pnpm](https://pnpm.io) 12. CI runs the supported LTS lines (22, 24 and 26). The
 published package has no runtime dependencies and is built for Node.js 22 and newer; older lines are end of life and are
 not tested.
 
@@ -68,13 +68,16 @@ will be asked to add it (`git rebase --signoff develop`).
 All work lands on `develop`. `main` only receives a release from it, and a tag `vX.Y.Z` on `main` publishes `@tuvl/client` to npm.
 Maintainers only.
 
-1. On `develop`, set `version` in `package.json` (`X.Y.Z`, or `X.Y.Z-beta.N` for a prerelease) and merge that when CI is green.
+1. On `develop`, set `version` in `package.json` (`X.Y.Z`, or `X.Y.Z-beta.N` for a prerelease), describe it under a
+   `## [X.Y.Z]` heading in `CHANGELOG.md`, and merge that when CI is green. That section becomes the notes of the GitHub
+   release (`node scripts/release-notes.mjs vX.Y.Z` prints them).
 2. Open a pull request from `develop` to `main` (CI refuses any other head branch) and merge it with a **merge commit**, not a squash, so the two branches keep one history.
 3. Tag the merge commit on `main` and push the tag: `git fetch && git tag vX.Y.Z origin/main && git push origin vX.Y.Z`.
 
 The release workflow refuses a tag that is not on `main` or does not match `package.json`, then typechecks, lints, tests,
 builds, smoke-tests the packed package and runs `npm publish` with provenance. A prerelease goes out under its own dist-tag
-(`beta`, `rc`, …), so it never moves `latest`.
+(`beta`, `rc`, …), so it never moves `latest`. It refuses a tag whose changelog section is missing, and after the publish
+it creates the GitHub release (a prerelease is marked as one and does not become "Latest").
 
 **Publishing has no stored token.** npm trusted publishing (OIDC) checks that the publish comes from `release.yml` running for
 the `npm-publish` environment, which the repository restricts to `v*.*.*` tags. It was set up once, by the package owner:
